@@ -10,7 +10,8 @@
       window.dataLayer = window.dataLayer || [];
       function gtag(){dataLayer.push(arguments);}
       gtag('js', new Date());
-      gtag('config', 'G-D3TQKMJS4R'); // Ensure this ID matches the one above
+
+      gtag('config', 'G-D3TQKMJS4R');
     </script>
     
     <style>
@@ -21,7 +22,6 @@
         button, input[type="submit"] { background-color: #007bff; color: white; padding: 10px 15px; border: none; border-radius: 5px; cursor: pointer; }
         input[type="text"], input[type="email"] { padding: 8px; margin-top: 5px; width: 100%; box-sizing: border-box; }
         iframe { max-width: 100%; }
-        /* Add a data attribute for a Custom Dimension later (e.g., Content Section) */
         main { background: #f9f9f9; padding: 20px; }
     </style>
 </head>
@@ -36,47 +36,46 @@
         
         <div class="component-section">
             <h2>1. Call-to-Action Button</h2>
-            <p>Click this button. You can track this click as a custom event in GA4.</p>
-            <button id="cta-button" onclick="alert('Button Clicked!');">Download Our Free Guide</button>
+            <p>Click this button to trigger a Custom Event with a Custom Metric.</p>
+            
+            <button id="cta-button" 
+              onclick="gtag('event', 'cta_click', {
+                'content_section': 'Homepage', 
+                'button_value': 1,
+                'button_name': 'Free Guide'
+              }); alert('Button Clicked!');">
+                Download Our Free Guide
+            </button>
         </div>
 
         <div class="component-section">
             <h2>2. Simple Sign-up Form</h2>
-            <p>Submitting this form can be tracked as a Conversion event.</p>
-            <form id="signup-form" onsubmit="event.preventDefault(); alert('Form Submitted! Thank you.');">
+            <form id="signup-form" onsubmit="gtag('event', 'generate_lead', {'form_name': 'Signup'}); event.preventDefault(); alert('Form Submitted!');">
                 <label for="name">Name:</label>
                 <input type="text" id="name" required>
-                
                 <label for="email">Email:</label>
                 <input type="email" id="email" required>
-                
                 <input type="submit" value="Subscribe Now">
             </form>
         </div>
 
         <div class="component-section">
             <h2>3. Embedded Video</h2>
-            <p>GA4 automatically tracks video engagement (Play, Pause, Progress) for embedded YouTube videos.</p>
             <iframe 
                 width="560" 
                 height="315" 
-                src="https://www.youtube.com/embed/VIDEO_ID_HERE" 
+                src="https://www.youtube.com/embed/VIDEO_ID_HERE?enablejsapi=1" 
                 title="YouTube video player" 
                 frameborder="0" 
-                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
                 allowfullscreen>
             </iframe>
         </div>
 
         <div class="component-section">
             <h2>4. File Attachment Link</h2>
-            <p>Clicking this link to download a file is automatically tracked by GA4 as a **file_download** event.</p>
             <a href="sample-document.pdf" download="Sample Document.pdf">
-                Download the Project PDF (sample-document.pdf)
+                Download the Project PDF
             </a>
-            <p style="font-size: 0.9em; color: gray;">
-                *(Note: For this to work, you need to create a dummy file named `sample-document.pdf` in the same folder as this HTML file, or host a real file.)*
-            </p>
         </div>
 
     </main>
@@ -86,5 +85,4 @@
     </footer>
 
 </body>
-
 </html>
